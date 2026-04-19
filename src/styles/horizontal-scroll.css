@@ -1,0 +1,210 @@
+.horizontal-scroll-container {
+  min-height: auto;
+  width: 100%;
+  background: linear-gradient(180deg, #081113 0%, #0b1018 55%, #070c12 100%);
+  position: relative;
+  padding: 5rem 0;
+}
+
+.horizontal-header {
+  position: relative;
+  text-align: center;
+  padding: 0 2rem;
+  margin-bottom: 2rem;
+}
+
+.horizontal-header h2 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  color: #f2f7f7;
+  margin-bottom: 0.75rem;
+  line-height: 1.1;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.horizontal-header p {
+  font-size: 1.05rem;
+  color: #c0d3d3;
+  max-width: 760px;
+  margin: 0 auto;
+  line-height: 1.55;
+  text-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.horizontal-scroll-wrapper {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  gap: 2rem;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  align-items: center;
+  padding: 0 2rem 0.5rem;
+  background: transparent;
+  scrollbar-width: thin;
+}
+
+/* Hide scrollbar while keeping functionality */
+.horizontal-scroll-wrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.horizontal-scroll-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.horizontal-scroll-wrapper::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.horizontal-card {
+  flex-shrink: 0;
+  width: min(330px, 80vw);
+  height: 420px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  padding: 1.1rem 1.1rem 1.2rem;
+  background: rgba(8, 12, 15, 0.82);
+  border: 1px solid rgba(0, 255, 136, 0.24);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  gap: 0.7rem;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+  position: relative;
+  z-index: 2;
+}
+
+.horizontal-card:hover .card-inner {
+  background: rgba(15, 15, 15, 0.9);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 30px rgba(0, 255, 136, 0.1);
+}
+
+.card-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-top: 0.2rem;
+}
+
+.style-image-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 255, 136, 0.28);
+}
+
+.style-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.horizontal-card:hover .style-image {
+  transform: scale(1.06);
+}
+
+.card-inner h3 {
+  font-size: 2rem;
+  color: #f3f7f7;
+  margin: 0;
+}
+
+.card-inner p {
+  font-size: 0.95rem;
+  color: #b7c6c8;
+  line-height: 1.6;
+  margin: 0;
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-border {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-blue));
+  border-radius: 2px;
+  transform-origin: left;
+  z-index: 3;
+}
+
+.card-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(0, 255, 136, 0.2),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+  pointer-events: none;
+}
+
+.horizontal-card:hover .card-glow {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .horizontal-scroll-container {
+    padding: 4rem 0;
+  }
+
+  .horizontal-header {
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .horizontal-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .horizontal-header p {
+    font-size: 0.92rem;
+    max-width: 95%;
+  }
+
+  .horizontal-scroll-wrapper {
+    padding: 0 1rem 0.2rem;
+    gap: 1.2rem;
+  }
+
+  .horizontal-card {
+    width: min(260px, 80vw);
+    height: 340px;
+  }
+
+  .card-inner {
+    padding: 0.9rem;
+  }
+
+  .card-icon {
+    font-size: 1.6rem;
+  }
+
+  .card-inner h3 {
+    font-size: 1.2rem;
+  }
+}
